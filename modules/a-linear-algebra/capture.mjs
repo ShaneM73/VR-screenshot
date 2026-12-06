@@ -11,9 +11,9 @@ import { applyTint } from '../../lib/tint.mjs';
 export async function capturePanelA(browser, cfg) {
   const a = cfg.a;
   const { page, errors } = await openTutor(browser, cfg, {
-    tutor: 'off', figure: 'a', labelscale: a.labelScale, linewidth: a.lineWidth, pointscale: a.pointScale, pixelratio: a.pixelRatio,
+    tutor: 'off', figure: 'a', sky: 'clear', labelscale: a.labelScale, linewidth: a.lineWidth, pointscale: a.pointScale, pixelratio: a.pixelRatio,
   });
-  await applyTint(page, a.backdrop);
+  await applyTint(page, a.backdrop, { lighten: a.backdropLighten, clear: true });
   await page.evaluate((i) => window.vrTutor.bridge.loadPreset(i), presetIndex(a.preset));
   if (a.matrix) await page.evaluate((rows) => window.vrTutor.bridge.setMatrix(rows), a.matrix); // a custom matrix instead of the preset
   await poseScene(page, a);

@@ -25,9 +25,9 @@ export async function capturePanelB(browser, cfg) {
   const session = readSession(path.resolve(ROOT, String(b.log)));
   const turn = pickTurn(session.turns, b.turn);
   const { page, errors } = await openTutor(browser, cfg, {
-    figure: 'b', voice: 'off', demo: 'speaking', labelscale: b.labelScale, linewidth: b.lineWidth, pointscale: b.pointScale, pixelratio: b.pixelRatio,
+    figure: 'b', sky: 'clear', voice: 'off', demo: 'speaking', labelscale: b.labelScale, linewidth: b.lineWidth, pointscale: b.pointScale, pixelratio: b.pixelRatio,
   });
-  const t = await applyTint(page, b.backdrop, { centre: '60% 25%' });
+  const t = await applyTint(page, b.backdrop, { centre: '60% 25%', lighten: b.backdropLighten, clear: true });
 
   // 1. Restore the scene to how it was when the student spoke.
   const restoreFailures = await page.evaluate(async ({ turn }) => {

@@ -33,7 +33,7 @@ export async function capturePanelC(browser, cfg) {
   await page.click(`#turn [data-a="${STATION_ANGLE}"]`);
   await page.waitForTimeout(2500);
   await page.addStyleTag({ content: '.hud, #VRButton { display: none !important; }' });
-  await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas' });
+  await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas', lighten: c.backdropLighten });
 
   // Bring the station closer, as a visitor can with the controller.
   await page.evaluate(({ station, c }) => {

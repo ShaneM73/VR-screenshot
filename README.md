@@ -11,7 +11,7 @@ Builds Figure 2 from the running apps: three panels in one row, sized for print.
 Each panel is a capture of the real app's own dark VR scene, with line widths and labels sized
 for print. The build chooses only the framing, which scene parts are hidden, and the backdrop
 colour (`backdrop` per panel: sapphire, teal, amethyst, rose or graphite; see `lib/tint.mjs`).
-Nothing is drawn by hand; rerun the build whenever an app changes.
+`backdropLighten` (0 to 1) makes a backdrop lighter and quieter. Nothing is drawn by hand; rerun the build whenever an app changes.
 
 Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
 Panel C presses the `gates` listed there, in order, starting from `start`.
