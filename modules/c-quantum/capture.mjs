@@ -1,24 +1,16 @@
-// Panel C: Quantum Theory Labs, entanglement station.
-// Two Bloch spheres for a partly entangled pair, with the state readout.
+// Panel C (module A3): Quantum Theory Labs, the Gates station of its VR room.
+// A qubit starts at |0>, then gates are pressed in order on the station's own 3D console;
+// the Bloch sphere shows the state arrow after each rotation.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadConfig, launch, panelPage, savePanel, withQuery, reach } from '../../lib/common.mjs';
+import { ROOT, loadConfig, launch, panelPage, savePanel, reach } from '../../lib/common.mjs';
+import { applyTint } from '../../lib/tint.mjs';
 
-// Print-figure view of the page: scene and state card only, type sized for a 2.1 inch panel.
-const FIGURE_CSS = `
-  .topbar, .panel > *:not(.card), .foot, .cap, .card .label, .card .row.mono .qb { display: none !important; }
-  html, body { background: #fff !important; overflow: hidden !important; }
-  .lab, .body { display: block !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; }
-  .view { position: absolute !important; left: 0 !important; top: 0 !important; width: 100vw !important;
-          height: calc(100vh - 118px) !important; min-height: 0 !important; border: 0 !important; border-radius: 0 !important; }
-  .panel { position: absolute !important; left: 0; right: 0; bottom: 0; height: 118px; width: auto !important;
-           padding: 6px 10px 10px !important; border: 0 !important; background: transparent !important; overflow: hidden !important; }
-  .card { padding: 8px 16px !important; margin: 0 !important; }
-  .ket { font-size: 33px !important; line-height: 1.3 !important; }
-  .card .row.mono { font-size: 25px !important; gap: 28px !important; flex-wrap: nowrap !important; margin-top: 2px !important; }
-`;
+const STATION = 2;        // 0 quaternions, 1 Hopf, 2 gates, 3 entanglement
+const STATION_ANGLE = 180; // where the Gates station stands in the ring, in degrees
 
 export async function capturePanelC(browser, cfg) {
+  const c = cfg.c;
   const { page, errors } = await panelPage(browser, cfg.panel);
 
   // The page loads three.js from a CDN. Serve the same version from node_modules so capture works offline.
@@ -30,31 +22,46 @@ export async function capturePanelC(browser, cfg) {
   });
 
   const base = cfg.sources.quantumUrl.endsWith('/') ? cfg.sources.quantumUrl : cfg.sources.quantumUrl + '/';
-  await reach(page, withQuery(new URL('entanglement.html', base).toString(), { theme: 'light' }), 'Quantum Theory Labs');
-  await page.addStyleTag({ content: FIGURE_CSS });
-  await page.waitForSelector('#view canvas');
+  await reach(page, new URL('vr.html', base).toString(), 'Quantum Theory Labs');
+  try {
+    await page.waitForFunction(() => window.__qtl && window.__qtl.stations && window.__qtl.stations.length === 4, null, { timeout: 20000 });
+  } catch {
+    throw new Error('The Quantum Theory Labs VR page opened but its stations did not load.');
+  }
 
-  // Partly entangled state: turn qubit A by beta, then CNOT (the page's own slider).
-  await page.locator('#beta').evaluate((el, beta) => {
-    el.value = String(beta);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  }, cfg.c.betaDeg);
-  await page.evaluate(() => window.dispatchEvent(new Event('resize')));
-  await page.waitForTimeout(400);
+  // Turn to face the Gates station using the page's own control, then hide the 2D overlays.
+  await page.click(`#turn [data-a="${STATION_ANGLE}"]`);
+  await page.waitForTimeout(2500);
+  await page.addStyleTag({ content: '.hud, #VRButton { display: none !important; }' });
+  await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas' });
 
-  // Move the camera in so the spheres fill the panel and their labels print at a readable size.
-  const box = await page.locator('#view canvas').boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  for (let i = 0; i < cfg.c.zoomSteps; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(60); }
-  await page.mouse.move(2, 2);
-  await page.waitForTimeout(1500); // let the camera and arrows settle
+  // Bring the station closer, as a visitor can with the controller.
+  await page.evaluate(({ station, c }) => {
+    const st = window.__qtl.stations[station];
+    st.dist = c.distance; st.zoom = c.zoom; st.lift = c.lift; st.side = c.side;
+    st.place();
+    st.rotate(c.turnModel[0], c.turnModel[1]); // turn the sphere so the state arrow is seen from the side
+  }, { station: STATION, c });
 
-  const state = await page.evaluate(() => ({
-    ket: document.getElementById('ket')?.textContent.trim(),
-    concurrence: document.getElementById('conc')?.textContent.trim(),
-  }));
-  console.log(`panel C state: ${state.ket}   C = ${state.concurrence}`);
+  // Press the station's 3D buttons: the start state, then each gate, waiting for its rotation to finish.
+  const press = async (label) => {
+    const found = await page.evaluate(({ station, label }) => {
+      let hit = null;
+      window.__qtl.stations[station].S.traverse((o) => { if (o.userData && o.userData.button && o.userData.button.label === label) hit = o.userData.button; });
+      if (hit) hit.press();
+      return !!hit;
+    }, { station: STATION, label });
+    if (!found) throw new Error(`The Gates station has no button labelled "${label}".`);
+    // The page advances its animation by at most 0.05 s per frame, so on a slow renderer a fixed
+    // pause can end mid-rotation (and the next press is then ignored). Wait in frames instead.
+    await page.evaluate((frames) => new Promise((done) => {
+      let n = 0; const tick = () => (++n >= frames ? done() : requestAnimationFrame(tick)); requestAnimationFrame(tick);
+    }), 220);
+  };
+  await press(c.start);
+  for (const g of c.gates) await press(g);
+
+  console.log(`panel C: start ${c.start}, gates ${c.gates.join(' then ')}`);
   return savePanel(page, 'c', errors);
 }
 

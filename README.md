@@ -4,12 +4,17 @@ Builds Figure 2 from the running apps: three panels in one row, sized for print.
 
 | Panel | Shows | Source app |
 |---|---|---|
-| (A) | Linear algebra scene: SVD of a 3x3 matrix | VR-tutor page with the tutor off |
+| (A) | Matrix transformation and basis: a 3x3 matrix applied to a cube, a point cloud and the basis arrows e1, e2, e3 | VR-tutor page with the tutor off |
 | (B) | Scene-aware AI Tutor: one replayed turn of a recorded session | VR-tutor page |
-| (C) | Quantum strand: two entangled qubits | Quantum Theory Labs |
+| (C) | Quantum gates as rotations: H then S pressed on the Gates station, shown on its Bloch sphere | Quantum Theory Labs, VR room (`vr.html`) |
 
-Each panel is a capture of the real app in a print view (no control lists, real line widths,
-labels at a readable size). Nothing is drawn by hand; rerun the build whenever an app changes.
+Each panel is a capture of the real app's own dark VR scene, with line widths and labels sized
+for print. The build chooses only the framing, which scene parts are hidden, and the backdrop
+colour (`backdrop` per panel: sapphire, teal, amethyst, rose or graphite; see `lib/tint.mjs`).
+Nothing is drawn by hand; rerun the build whenever an app changes.
+
+Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
+Panel C presses the `gates` listed there, in order, starting from `start`.
 
 ## Set up (once)
 

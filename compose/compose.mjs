@@ -63,5 +63,10 @@ export async function composeFigure(browser, cfg, { draftNote = '' } = {}) {
 if (process.argv[1] && /compose[\\/]compose\.mjs$/.test(process.argv[1])) {
   const cfg = loadConfig('figure');
   const browser = await launch();
-  try { await composeFigure(browser, cfg, { draftNote: process.env.FIG_DRAFT_NOTE || '' }); } finally { await browser.close(); }
+  // Composing on its own must still mark a figure whose panel B came from the bundled sample dialogue.
+  const { readSession } = await import('../lib/sessionLog.mjs');
+  const { ROOT } = await import('../lib/common.mjs');
+  const { default: path } = await import('node:path');
+  const sample = readSession(path.resolve(ROOT, String(cfg.b.log))).sample;
+  try { await composeFigure(browser, cfg, { draftNote: process.env.FIG_DRAFT_NOTE || (sample ? 'SAMPLE DIALOGUE' : '') }); } finally { await browser.close(); }
 }

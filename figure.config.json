@@ -11,53 +11,103 @@
     "quantumUrl": "https://shanem73.github.io/quantum-theory/"
   },
   "a": {
-    "preset": "rotation_scale",
-    "t": 2.0,
-    "yawDeg": -35,
-    "pitchDeg": 20,
-    "zoom": 0.46,
+    "backdrop": "sapphire",
+    "preset": "shear_scale",
+    "tEnd": 3.0,
+    "steps": 70,
+    "yawDeg": -38,
+    "pitchDeg": 18,
+    "zoom": 0.95,
     "position": [
-      0.1,
+      0.0,
       1.62,
-      -4.3
+      -8.0
+    ],
+    "viewOffset": [
+      -10,
+      20
     ],
     "hide": [
+      "v1",
+      "v2",
+      "v3",
+      "v1-label",
+      "v2-label",
+      "v3-label",
+      "axis-v",
+      "axis-u",
+      "displacement",
+      "axes",
+      "axis-label-x",
+      "axis-label-y",
+      "axis-label-z",
       "grid-x",
       "grid-y",
-      "grid-z",
-      "displacement"
+      "grid-z"
     ],
-    "lineWidth": 2.6,
-    "pointScale": 2.2,
-    "fontPx": 25,
-    "calloutRadius": 160,
-    "viewOffset": [
-      0,
-      38
+    "lineWidth": 1.9,
+    "pointScale": 1.5,
+    "labelScale": 7,
+    "pixelRatio": 2,
+    "matrix": [
+      [
+        1.2,
+        0.5,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0.8
+      ]
     ]
   },
   "b": {
+    "backdrop": "teal",
     "log": "sessions/sample-session.jsonl",
     "turn": "last",
     "maxChars": 150,
     "maxStudentChars": 70,
     "fontPx": 24,
-    "yawDeg": -35,
-    "pitchDeg": 20,
-    "zoom": 0.42,
+    "yawDeg": -38,
+    "pitchDeg": 18,
+    "zoom": 0.6,
     "position": [
-      0.95,
+      1.5,
       1.62,
-      -4.3
+      -8.0
+    ],
+    "viewOffset": [
+      0,
+      100
     ],
     "hide": [
+      "v1",
+      "v2",
+      "v3",
+      "v1-label",
+      "v2-label",
+      "v3-label",
+      "axis-v",
+      "axis-u",
+      "displacement",
+      "axes",
+      "axis-label-x",
+      "axis-label-y",
+      "axis-label-z",
       "grid-x",
       "grid-y",
-      "grid-z",
-      "displacement"
+      "grid-z"
     ],
-    "lineWidth": 2.6,
-    "pointScale": 2.0,
+    "lineWidth": 1.9,
+    "pointScale": 1.9,
+    "labelScale": 7,
+    "pixelRatio": 2,
     "avatar": {
       "position": [
         -1.02,
@@ -65,25 +115,32 @@
         -2.3
       ],
       "scale": 1.3
-    },
-    "viewOffset": [
-      0,
-      100
-    ],
-    "calloutDrop": 62
+    }
   },
   "c": {
-    "betaDeg": 50,
-    "zoomSteps": 4
+    "backdrop": "amethyst",
+    "start": "|0⟩",
+    "gates": [
+      "H",
+      "S"
+    ],
+    "distance": 2.2,
+    "zoom": 1.45,
+    "lift": -0.12,
+    "side": -0.36,
+    "turnModel": [
+      -0.75,
+      0.28
+    ]
   },
   "figure": {
     "widthIn": 6.5,
     "gapIn": 0.1,
     "dpi": 600,
     "titles": {
-      "a": "Linear algebra strand: SVD in WebXR",
+      "a": "A2 · Matrix transformation and basis",
       "b": "Scene-aware AI Tutor",
-      "c": "Quantum strand: entanglement"
+      "c": "A3 · Quantum gates as rotations"
     }
   }
 }

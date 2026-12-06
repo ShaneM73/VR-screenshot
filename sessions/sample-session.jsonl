@@ -1,6 +1,6 @@
 {"type":"meta","sample":true,"note":"SAMPLE dialogue written for layout only. It is not a recorded tutor session. Replace it with a real log before using the figure."}
-{"ts":1,"type":"student_message","text":"Which direction does this matrix stretch the most?"}
-{"ts":2,"type":"tool_call","name":"get_state","args":{},"result":{"ok":true},"before":{"mode":0,"preset":"rotation_scale","t":1}}
-{"ts":3,"type":"tool_call","name":"highlight","args":{"target":"v1"},"result":{"ok":true},"before":{"mode":0,"preset":"rotation_scale","t":1}}
-{"ts":4,"type":"tool_call","name":"animate_t","args":{"target":2},"result":{"ok":true},"before":{"mode":0,"preset":"rotation_scale","t":1}}
-{"ts":5,"type":"tutor_message","text":"Watch the blue arrow, v1. As the scaling stage plays, it grows more than the other two. That is the direction this matrix stretches hardest."}
+{"ts":1,"type":"student_message","text":"Where does the x basis vector end up?"}
+{"ts":2,"type":"tool_call","name":"get_state","args":{},"result":{"ok":true},"before":{"mode":0,"matrix":[[1.2,0.5,0],[0,1,0],[0,0,0.8]],"t":0}}
+{"ts":3,"type":"tool_call","name":"highlight","args":{"target":"e1"},"result":{"ok":true},"before":{"mode":0,"matrix":[[1.2,0.5,0],[0,1,0],[0,0,0.8]],"t":0}}
+{"ts":4,"type":"tool_call","name":"animate_t","args":{"target":3},"result":{"ok":true},"before":{"mode":0,"matrix":[[1.2,0.5,0],[0,1,0],[0,0,0.8]],"t":0}}
+{"ts":5,"type":"tutor_message","text":"Watch the red arrow, e1. It ends on the first column of the matrix, and the whole cube leans with it."}
