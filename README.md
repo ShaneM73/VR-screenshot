@@ -1,0 +1,72 @@
+# VR-screenshot
+
+Builds Figure 2 from the running apps: three panels in one row, sized for print.
+
+| Panel | Shows | Source app |
+|---|---|---|
+| (A) | Linear algebra scene: SVD of a 3x3 matrix | VR-tutor page with the tutor off |
+| (B) | Scene-aware AI Tutor: one replayed turn of a recorded session | VR-tutor page |
+| (C) | Quantum strand: two entangled qubits | Quantum Theory Labs |
+
+Each panel is a capture of the real app in a print view (no control lists, real line widths,
+labels at a readable size). Nothing is drawn by hand; rerun the build whenever an app changes.
+
+## Set up (once)
+
+Needs Node.js 22 or newer and Chrome or Edge installed.
+
+```
+npm install
+```
+
+## Build the figure
+
+1. Start VR-tutor in its own folder (`npm run server` in one window, `npm run dev` in another).
+2. In this folder:
+
+```
+npm run figure
+```
+
+Results are written to `output/`: `figure2.png` (600 dpi), `figure2.pdf`, and the three `panel-*.png` files.
+
+Single steps: `npm run panel:a`, `npm run panel:b`, `npm run panel:c`, `npm run compose`.
+
+## Panel B: use a real tutor session
+
+Until you supply a recording, panel B replays a bundled sample dialogue and the figure is
+stamped SAMPLE DIALOGUE.
+
+1. Talk with the tutor in VR-tutor as usual. Its backend saves each session to
+   `VR-tutor/server/logs/<session>.jsonl`.
+2. List the turns in a log and pick one:
+
+```
+npm run turns -- --log C:\path\to\VR-tutor\server\logs\<session>.jsonl
+```
+
+3. Build with it (`--turn` takes a number, or `last` for the last turn where the tutor spoke and acted):
+
+```
+npm run figure -- --log C:\path\to\<session>.jsonl --turn 3
+```
+
+The capture restores the scene as it was for that turn, replays the tutor's recorded actions
+through the app's own validated tools, and shows the recorded words. Long replies are
+shortened at a sentence end. Session logs are not committed to this repo.
+
+## Adjust the look
+
+Edit `figure.config.json`: camera angle and zoom, animation step, matrix preset, line width,
+point size, type size, panel titles, figure width and dpi. Any value can also be given on the
+command line for a single panel, for example `npm run panel:a -- --t 3 --yawDeg -20`.
+
+## Where the apps are read from
+
+| Setting | Default | Override |
+|---|---|---|
+| VR-tutor page | `http://localhost:5173/vr.html` | `--tutorUrl` or `FIG_TUTOR_URL` |
+| Quantum Theory Labs | `https://shanem73.github.io/quantum-theory/` | `--quantumUrl` or `FIG_QUANTUM_URL` |
+
+Other environment settings: `FIG_CHROME` (full path to a browser if none is found),
+`FIG_SOFTWARE_GL=1` (machines without a graphics card).

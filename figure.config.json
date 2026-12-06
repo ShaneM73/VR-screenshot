@@ -1,0 +1,89 @@
+{
+  "panel": {
+    "widthIn": 2.1,
+    "heightIn": 1.9,
+    "cssWidth": 630,
+    "cssHeight": 570,
+    "scale": 2
+  },
+  "sources": {
+    "tutorUrl": "http://localhost:5173/vr.html",
+    "quantumUrl": "https://shanem73.github.io/quantum-theory/"
+  },
+  "a": {
+    "preset": "rotation_scale",
+    "t": 2.0,
+    "yawDeg": -35,
+    "pitchDeg": 20,
+    "zoom": 0.46,
+    "position": [
+      0.1,
+      1.62,
+      -4.3
+    ],
+    "hide": [
+      "grid-x",
+      "grid-y",
+      "grid-z",
+      "displacement"
+    ],
+    "lineWidth": 2.6,
+    "pointScale": 2.2,
+    "fontPx": 25,
+    "calloutRadius": 160,
+    "viewOffset": [
+      0,
+      38
+    ]
+  },
+  "b": {
+    "log": "sessions/sample-session.jsonl",
+    "turn": "last",
+    "maxChars": 150,
+    "maxStudentChars": 70,
+    "fontPx": 24,
+    "yawDeg": -35,
+    "pitchDeg": 20,
+    "zoom": 0.42,
+    "position": [
+      0.95,
+      1.62,
+      -4.3
+    ],
+    "hide": [
+      "grid-x",
+      "grid-y",
+      "grid-z",
+      "displacement"
+    ],
+    "lineWidth": 2.6,
+    "pointScale": 2.0,
+    "avatar": {
+      "position": [
+        -1.02,
+        1.22,
+        -2.3
+      ],
+      "scale": 1.3
+    },
+    "viewOffset": [
+      0,
+      100
+    ],
+    "calloutDrop": 62
+  },
+  "c": {
+    "betaDeg": 50,
+    "zoomSteps": 4
+  },
+  "figure": {
+    "widthIn": 6.5,
+    "gapIn": 0.1,
+    "dpi": 600,
+    "titles": {
+      "a": "Linear algebra strand: SVD in WebXR",
+      "b": "Scene-aware AI Tutor",
+      "c": "Quantum strand: entanglement"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+output/figure2.html
+sessions/*.jsonl
+!sessions/sample-session.jsonl
+.env
+*.log
+.DS_Store

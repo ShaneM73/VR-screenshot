@@ -1,0 +1,20 @@
+{
+  "name": "vr-screenshot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "panel:a": "node modules/a-linear-algebra/capture.mjs",
+    "panel:b": "node modules/b-tutor/capture.mjs",
+    "panel:c": "node modules/c-quantum/capture.mjs",
+    "compose": "node compose/compose.mjs",
+    "figure": "node figure.mjs",
+    "turns": "node modules/b-tutor/turns.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0",
+    "three-r160": "npm:three@0.160.0"
+  }
+}
