@@ -35,7 +35,7 @@ export async function composeFigure(browser, cfg, { draftNote = '' } = {}) {
     .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .tag { position: absolute; left: 0; top: 0; font-weight: 700; font-size: 9pt; color: #111; background: rgba(255,255,255,0.9);
            padding: 1pt 4pt 1.5pt 3pt; border-bottom-right-radius: 4pt; }
-    .draft { position: absolute; right: 0; top: 0; font-size: 6pt; font-weight: 700; color: #fff; background: #c2410c; padding: 1pt 4pt; border-bottom-left-radius: 4pt; }
+    .draft { position: absolute; right: 0; top: 0; font-size: 4.5pt; font-weight: 600; letter-spacing: 0.2pt; color: #8a5a2b; background: rgba(253,240,222,0.92); padding: 0.8pt 3pt; border-bottom-left-radius: 3pt; }
     figcaption { display: flex; align-items: center; justify-content: center; font-size: 7.5pt; color: #111; text-align: center; }
   </style></head><body>${cell('a')}${cell('b')}${cell('c')}</body></html>`;
 
