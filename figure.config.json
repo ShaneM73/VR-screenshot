@@ -134,7 +134,13 @@
       -0.75,
       0.28
     ],
-    "backdropLighten": 0
+    "backdropLighten": 0,
+    "infoText": {
+      "scale": 1.4,
+      "titleScale": 1.25,
+      "ink": "#0f1420",
+      "titleColor": "#8a6200"
+    }
   },
   "figure": {
     "widthIn": 6.5,

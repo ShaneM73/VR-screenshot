@@ -21,6 +21,13 @@ export async function capturePanelC(browser, cfg) {
     return fs.existsSync(file) ? route.fulfill({ path: file, contentType: 'text/javascript' }) : route.continue();
   });
 
+  // Remember what the app writes on each of its canvases, so the info panel can be re-set in larger type later.
+  await page.addInitScript(() => {
+    const P = CanvasRenderingContext2D.prototype, fill = P.fillText, clear = P.clearRect;
+    P.clearRect = function (...a) { this.canvas.__text = []; return clear.apply(this, a); };
+    P.fillText = function (text, x, y, ...r) { (this.canvas.__text ||= []).push({ text: String(text), font: this.font, x, y }); return fill.call(this, text, x, y, ...r); };
+  });
+
   const base = cfg.sources.quantumUrl.endsWith('/') ? cfg.sources.quantumUrl : cfg.sources.quantumUrl + '/';
   // The app's light look colours the Bloch sphere by latitude and the gate's path by angle.
   const light = tint(c.backdrop).light;
@@ -70,6 +77,54 @@ export async function capturePanelC(browser, cfg) {
   };
   await press(c.start);
   for (const g of c.gates) await press(g);
+
+  // The station's info panel is set for reading inside a headset and is too small in print.
+  // Re-set the same words the app wrote, in larger and darker type. No wording is changed.
+  if (c.infoText) await page.evaluate(({ station, o }) => {
+    let mesh = null;
+    window.__qtl.stations[station].S.traverse((m) => {
+      const g = m.geometry && m.geometry.parameters;
+      if (m.isMesh && g && Math.abs(g.width - 0.9) < 1e-6 && Math.abs(g.height - 1.05) < 1e-6) mesh = m;
+    });
+    if (!mesh) return;
+    const cv = mesh.material.map.image, said = cv.__text || [], g = cv.getContext('2d');
+    if (said.length < 3) return;
+    const W = cv.width, H = cv.height, pad = said[0].x;
+    const px = (f) => parseFloat(f.match(/([\d.]+)px/)[1]), family = (f) => f.slice(f.indexOf('px') + 2).trim();
+    const [title, big, ...body] = said;
+    const bodyPx = px(body[0].font) * o.scale, uiFont = family(body[0].font);
+    // The app wrapped its opening sentence for the smaller type: join its pieces again.
+    const paras = [];
+    let first = true; // only the opening sentence is running text; the lines after the gap are one fact each
+    for (const b of body) {
+      if (!b.text) first = false;
+      if (first && paras.length) paras[paras.length - 1] += ' ' + b.text; else paras.push(b.text);
+    }
+    // Repaint: clear with the panel's own background by redrawing only over the text area.
+    const bg = g.getImageData(Math.round(W / 2), H - Math.round(pad), 1, 1).data;
+    g.fillStyle = `rgba(${bg[0]},${bg[1]},${bg[2]},${bg[3] / 255})`;
+    g.save(); g.globalCompositeOperation = 'copy'; g.beginPath(); g.rect(pad * 0.6, pad * 0.6, W - pad * 1.2, H - pad * 1.2); g.clip(); g.fillRect(0, 0, W, H); g.restore();
+    g.textBaseline = 'top'; g.textAlign = 'left';
+    let y = pad;
+    const line = (text, font, size, color, gap) => { g.font = font.replace(/[\d.]+px/, size + 'px'); g.fillStyle = color; g.fillText(text, pad, y); y += size * gap; };
+    line(title.text, title.font, px(title.font) * o.titleScale, o.titleColor, 1.3);
+    let bigPx = px(big.font) * o.scale;
+    g.font = big.font.replace(/[\d.]+px/, bigPx + 'px');
+    bigPx *= Math.min(1, (W - 2 * pad) / g.measureText(big.text).width); // the headline formula must fit on one line
+    line(big.text, big.font, bigPx, o.ink, 1.45);
+    for (const p of paras) {
+      if (!p) { y += bodyPx * 0.5; continue; }
+      g.font = `400 ${bodyPx}px ${uiFont}`;
+      let row = '';
+      const rows = [];
+      for (const w of p.split(' ')) { const t = row ? row + ' ' + w : w; if (g.measureText(t).width > W - 2 * pad && row) { rows.push(row); row = w; } else row = t; }
+      rows.push(row);
+      for (const r of rows) { if (y + bodyPx > H - pad * 0.5) break; line(r, `400 ${bodyPx}px ${uiFont}`, bodyPx, o.ink, 1.38); }
+    }
+    cv.__text = said; // keep the record of the app's own text
+    mesh.material.map.needsUpdate = true;
+  }, { station: STATION, o: c.infoText });
+  await page.waitForTimeout(800);
 
   console.log(`panel C: start ${c.start}, gates ${c.gates.join(' then ')}`);
   return savePanel(page, 'c', errors);
