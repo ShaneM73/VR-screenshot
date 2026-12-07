@@ -130,10 +130,11 @@ export async function capturePanelC(browser, cfg) {
       line(big.text, big.font, bigPx, o.ink, 1.45);
     } else y += bodyPx * 0.25;
     // Show only the lines asked for (by how they start); the app separates P(0) and P(1) with a wide space.
-    const shown = (o.keep ? paras.filter((p) => o.keep.some((k) => p.startsWith(k))) : paras).flatMap((p) => p.split('\u3000'));
+    const shown = (o.keep ? paras.filter((p, i) => (i === 0 && o.intro) || o.keep.some((k) => p.startsWith(k))) : paras).flatMap((p) => (o.splitWide ? p.split('\u3000') : [p]));
+    if (o.keep && o.intro && shown.length > 1) shown.splice(1, 0, ''); // a small gap after the opening sentence
     for (const p of shown) {
       if (!p) { y += bodyPx * 0.5; continue; }
-      if (o.keep) { // short facts: one line each, shrunk only if it would not fit
+      if (o.keep && !(o.intro && p === paras[0])) { // short facts: one line each, shrunk only if it would not fit
         g.font = `${o.weight || 400} ${bodyPx}px ${uiFont}`;
         const size = bodyPx * Math.min(1, (W - 2 * pad) / g.measureText(p).width);
         line(p, `${o.weight || 400} ${size}px ${uiFont}`, size, o.ink, bodyPx / size * 1.42);

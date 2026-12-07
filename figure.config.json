@@ -136,11 +136,11 @@
     ],
     "backdropLighten": 0,
     "infoText": {
-      "scale": 2.5,
-      "titleScale": 1.55,
+      "scale": 1.75,
+      "titleScale": 1.4,
       "ink": "#000000",
       "titleColor": "#000000",
-      "weight": 600,
+      "weight": 500,
       "headline": false,
       "keep": [
         "a =",
@@ -151,7 +151,9 @@
       "panelShift": [
         0.17,
         0.0
-      ]
+      ],
+      "intro": true,
+      "splitWide": false
     },
     "textDarken": 0.8,
     "labelScale": 1.7,
