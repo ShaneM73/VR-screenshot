@@ -22,11 +22,24 @@ export async function capturePanelC(browser, cfg) {
   });
 
   // Remember what the app writes on each of its canvases, so the info panel can be re-set in larger type later.
-  await page.addInitScript(() => {
+  // With textDarken set, every piece of text the app draws (labels, buttons, panel) is drawn in a darker
+  // shade of its own colour, so small type survives printing. White text on a pressed button is left alone.
+  await page.addInitScript((darken) => {
     const P = CanvasRenderingContext2D.prototype, fill = P.fillText, clear = P.clearRect;
+    const darker = (style) => {
+      if (typeof style !== 'string' || !darken) return style;
+      const m = style.match(/^#([0-9a-f]{6})$/i) || null, n = style.match(/^rgba?\(([^)]+)\)$/i);
+      let rgb = m ? [1, 3, 5].map((i) => parseInt(style.slice(i, i + 2), 16)) : n ? n[1].split(',').slice(0, 3).map(Number) : null;
+      if (!rgb || Math.min(...rgb) > 235) return style;
+      return `rgb(${rgb.map((v) => Math.round(v * (1 - darken))).join(',')})`;
+    };
     P.clearRect = function (...a) { this.canvas.__text = []; return clear.apply(this, a); };
-    P.fillText = function (text, x, y, ...r) { (this.canvas.__text ||= []).push({ text: String(text), font: this.font, x, y }); return fill.call(this, text, x, y, ...r); };
-  });
+    P.fillText = function (text, x, y, ...r) {
+      (this.canvas.__text ||= []).push({ text: String(text), font: this.font, x, y });
+      const keep = this.fillStyle; this.fillStyle = darker(keep);
+      const out = fill.call(this, text, x, y, ...r); this.fillStyle = keep; return out;
+    };
+  }, c.textDarken || 0);
 
   const base = cfg.sources.quantumUrl.endsWith('/') ? cfg.sources.quantumUrl : cfg.sources.quantumUrl + '/';
   // The app's light look colours the Bloch sphere by latitude and the gate's path by angle.

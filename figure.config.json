@@ -140,7 +140,8 @@
       "titleScale": 1.25,
       "ink": "#0f1420",
       "titleColor": "#8a6200"
-    }
+    },
+    "textDarken": 0.6
   },
   "figure": {
     "widthIn": 6.5,
