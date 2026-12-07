@@ -11,7 +11,7 @@
     "quantumUrl": "https://shanem73.github.io/quantum-theory/"
   },
   "a": {
-    "backdrop": "sapphire",
+    "backdrop": "mist",
     "preset": "shear_scale",
     "tEnd": 3.0,
     "steps": 70,
@@ -45,7 +45,7 @@
       "grid-y",
       "grid-z"
     ],
-    "lineWidth": 1.0,
+    "lineWidth": 1.1,
     "pointScale": 2.2,
     "labelScale": 7,
     "pixelRatio": 2,
@@ -66,10 +66,10 @@
         0.8
       ]
     ],
-    "backdropLighten": 0.26
+    "backdropLighten": 0
   },
   "b": {
-    "backdrop": "teal",
+    "backdrop": "mint",
     "log": "sessions/sample-session.jsonl",
     "turn": "last",
     "maxChars": 150,
@@ -105,7 +105,7 @@
       "grid-y",
       "grid-z"
     ],
-    "lineWidth": 1.0,
+    "lineWidth": 1.1,
     "pointScale": 2.2,
     "labelScale": 7,
     "pixelRatio": 2,
@@ -117,10 +117,10 @@
       ],
       "scale": 1.3
     },
-    "backdropLighten": 0.26
+    "backdropLighten": 0
   },
   "c": {
-    "backdrop": "amethyst",
+    "backdrop": "lilac",
     "start": "|0⟩",
     "gates": [
       "H",
@@ -134,7 +134,7 @@
       -0.75,
       0.28
     ],
-    "backdropLighten": 0.12
+    "backdropLighten": 0
   },
   "figure": {
     "widthIn": 6.5,

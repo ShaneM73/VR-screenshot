@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig, launch, panelPage, savePanel, reach } from '../../lib/common.mjs';
-import { applyTint } from '../../lib/tint.mjs';
+import { applyTint, tint } from '../../lib/tint.mjs';
 
 const STATION = 2;        // 0 quaternions, 1 Hopf, 2 gates, 3 entanglement
 const STATION_ANGLE = 180; // where the Gates station stands in the ring, in degrees
@@ -22,7 +22,9 @@ export async function capturePanelC(browser, cfg) {
   });
 
   const base = cfg.sources.quantumUrl.endsWith('/') ? cfg.sources.quantumUrl : cfg.sources.quantumUrl + '/';
-  await reach(page, new URL('vr.html', base).toString(), 'Quantum Theory Labs');
+  // The app's light look colours the Bloch sphere by latitude and the gate's path by angle.
+  const light = tint(c.backdrop).light;
+  await reach(page, new URL(light ? 'vr.html?theme=light' : 'vr.html', base).toString(), 'Quantum Theory Labs');
   try {
     await page.waitForFunction(() => window.__qtl && window.__qtl.stations && window.__qtl.stations.length === 4, null, { timeout: 20000 });
   } catch {
@@ -34,6 +36,14 @@ export async function capturePanelC(browser, cfg) {
   await page.waitForTimeout(2500);
   await page.addStyleTag({ content: '.hud, #VRButton { display: none !important; }' });
   await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas', lighten: c.backdropLighten });
+
+  // In the light look the room has a grey sky dome. Take it away and clear to white, so the
+  // panel's own pale backdrop shows through as it does in the other two panels.
+  if (light) await page.evaluate(() => {
+    let scene = window.__qtl.stations[0].S; while (scene.parent) scene = scene.parent;
+    scene.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius >= 30) o.visible = false; });
+    scene.background.set('#ffffff'); if (scene.fog) scene.fog.color.set('#ffffff');
+  });
 
   // Bring the station closer, as a visitor can with the controller.
   await page.evaluate(({ station, c }) => {

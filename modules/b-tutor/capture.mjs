@@ -4,7 +4,7 @@
 import path from 'node:path';
 import { ROOT, loadConfig, launch, savePanel } from '../../lib/common.mjs';
 import { openTutor, poseScene } from '../../lib/tutorPage.mjs';
-import { applyTint } from '../../lib/tint.mjs';
+import { applyTint, tint } from '../../lib/tint.mjs';
 import { readSession, pickTurn, shorten, formatCall, ACTIONS } from '../../lib/sessionLog.mjs';
 
 const css = (b, t) => `
@@ -12,7 +12,7 @@ const css = (b, t) => `
              border-radius: 0 !important; border-width: 2px 0 0 0 !important; border-color: ${t.accent}66 !important;
              background: linear-gradient(180deg, rgba(${t.glass},0.72), rgba(${t.glass},0.9)) !important;
              backdrop-filter: blur(6px); font-family: "Segoe UI", Arial, sans-serif !important;
-             --you: ${t.accent}; --tutor: #f4f7ff; --tool: #ffd98a; }
+             --you: ${t.accent}; --tutor: ${t.ink || '#f4f7ff'}; --tool: ${t.tool || '#ffd98a'}; color: ${t.ink || '#f4f7ff'} !important; }
   .vt-chat > *:not(:nth-child(2)) { display: none !important; }
   .vt-chat > :nth-child(2) { height: auto !important; overflow: visible !important; padding: 9px 14px 11px !important;
              font-size: ${b.fontPx}px !important; line-height: 1.22 !important; }
@@ -25,7 +25,7 @@ export async function capturePanelB(browser, cfg) {
   const session = readSession(path.resolve(ROOT, String(b.log)));
   const turn = pickTurn(session.turns, b.turn);
   const { page, errors } = await openTutor(browser, cfg, {
-    figure: 'b', sky: 'clear', voice: 'off', demo: 'speaking', labelscale: b.labelScale, linewidth: b.lineWidth, pointscale: b.pointScale, pixelratio: b.pixelRatio,
+    figure: 'b', sky: 'clear', bg: tint(b.backdrop).light ? 'light' : 'dark', voice: 'off', demo: 'speaking', labelscale: b.labelScale, linewidth: b.lineWidth, pointscale: b.pointScale, pixelratio: b.pixelRatio,
   });
   const t = await applyTint(page, b.backdrop, { centre: '60% 25%', lighten: b.backdropLighten, clear: true });
 

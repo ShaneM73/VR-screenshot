@@ -6,12 +6,12 @@
 // colour and the framing are chosen here.
 import { loadConfig, launch, savePanel } from '../../lib/common.mjs';
 import { openTutor, poseScene, playTo, presetIndex } from '../../lib/tutorPage.mjs';
-import { applyTint } from '../../lib/tint.mjs';
+import { applyTint, tint } from '../../lib/tint.mjs';
 
 export async function capturePanelA(browser, cfg) {
   const a = cfg.a;
   const { page, errors } = await openTutor(browser, cfg, {
-    tutor: 'off', figure: 'a', sky: 'clear', labelscale: a.labelScale, linewidth: a.lineWidth, pointscale: a.pointScale, pixelratio: a.pixelRatio,
+    tutor: 'off', figure: 'a', sky: 'clear', bg: tint(a.backdrop).light ? 'light' : 'dark', labelscale: a.labelScale, linewidth: a.lineWidth, pointscale: a.pointScale, pixelratio: a.pixelRatio,
   });
   await applyTint(page, a.backdrop, { lighten: a.backdropLighten, clear: true });
   await page.evaluate((i) => window.vrTutor.bridge.loadPreset(i), presetIndex(a.preset));

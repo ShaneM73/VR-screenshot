@@ -8,9 +8,11 @@ Builds Figure 2 from the running apps: three panels in one row, sized for print.
 | (B) | Scene-aware AI Tutor: one replayed turn of a recorded session | VR-tutor page |
 | (C) | Quantum gates as rotations: H then S pressed on the Gates station, shown on its Bloch sphere | Quantum Theory Labs, VR room (`vr.html`) |
 
-Each panel is a capture of the real app's own dark VR scene, with line widths and labels sized
+Each panel is a capture of the real app's own VR scene, with line widths and labels sized
 for print. The build chooses only the framing, which scene parts are hidden, and the backdrop
-colour (`backdrop` per panel: sapphire, teal, amethyst, rose or graphite; see `lib/tint.mjs`).
+colour (`backdrop` per panel; see `lib/tint.mjs`). Pale backdrops for print on white paper are
+mist, mint, lilac and blush, and use each app's light look; dark ones are sapphire, teal, amethyst,
+rose and graphite.
 `backdropLighten` (0 to 1) makes a backdrop lighter and quieter. Nothing is drawn by hand; rerun the build whenever an app changes.
 
 Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
