@@ -96,7 +96,14 @@
         "#00b8e6",
         0.85
       ]
-    }
+    },
+    "dash": [
+      "cube-original"
+    ],
+    "dashSize": [
+      0.16,
+      0.11
+    ]
   },
   "b": {
     "backdrop": "mint",
@@ -161,7 +168,14 @@
         "#00b8e6",
         0.85
       ]
-    }
+    },
+    "dash": [
+      "cube-original"
+    ],
+    "dashSize": [
+      0.16,
+      0.11
+    ]
   },
   "c": {
     "backdrop": "lilac",
