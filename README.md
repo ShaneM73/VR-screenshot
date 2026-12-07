@@ -15,12 +15,17 @@ mist, mint, lilac and blush, and use each app's light look; dark ones are sapphi
 rose and graphite.
 `backdropLighten` (0 to 1) makes a backdrop lighter and quieter. Nothing is drawn by hand; rerun the build whenever an app changes.
 
+Panels A and B keep the WebXR visualizer's scene parts (space grid, axes, motion trails, cyan and
+orange points); `hide` and `colors` per panel choose what is shown and in which colour.
+
 Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
 Panel C presses the `gates` listed there, in order, starting from `start`.
 
 Panel A can show hands (`a.hands`): the app's own hand model, posed for the picture as in its grab
 mode, with the right hand closed on a data point. They are posed by the build, not recorded from a
-headset; remove `a.hands` to leave them out.
+headset; remove `a.hands` to leave them out. Panel B (`b.hand`) shows a right hand pointing at a scene
+object, and panel C (`c.hand`) a right hand pressing the last gate. The quantum app has no hand model,
+so panel C draws the linear algebra app's model (`lib/hand.mjs`) into its room.
 
 ## Set up (once)
 

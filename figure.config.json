@@ -36,14 +36,9 @@
       "v3-label",
       "axis-v",
       "axis-u",
-      "displacement",
-      "axes",
       "axis-label-x",
       "axis-label-y",
-      "axis-label-z",
-      "grid-x",
-      "grid-y",
-      "grid-z"
+      "axis-label-z"
     ],
     "lineWidth": 1.1,
     "pointScale": 2.2,
@@ -95,6 +90,12 @@
           0.15
         ]
       }
+    },
+    "colors": {
+      "points-original": [
+        "#00b8e6",
+        0.85
+      ]
     }
   },
   "b": {
@@ -125,14 +126,9 @@
       "v3-label",
       "axis-v",
       "axis-u",
-      "displacement",
-      "axes",
       "axis-label-x",
       "axis-label-y",
-      "axis-label-z",
-      "grid-x",
-      "grid-y",
-      "grid-z"
+      "axis-label-z"
     ],
     "lineWidth": 1.1,
     "pointScale": 2.2,
@@ -146,7 +142,26 @@
       ],
       "scale": 1.3
     },
-    "backdropLighten": 0
+    "backdropLighten": 0,
+    "hand": {
+      "pointAt": "e1-label",
+      "curl": 0.85,
+      "fingers": [
+        0.0
+      ],
+      "scale": 10,
+      "euler": [
+        0.55,
+        0.35,
+        -0.25
+      ]
+    },
+    "colors": {
+      "points-original": [
+        "#00b8e6",
+        0.85
+      ]
+    }
   },
   "c": {
     "backdrop": "lilac",
@@ -187,7 +202,19 @@
     "textDarken": 0.8,
     "labelScale": 1.7,
     "consoleScale": 1.45,
-    "consoleShift": -0.12
+    "consoleShift": -0.12,
+    "hand": {
+      "curl": 0.85,
+      "fingers": [
+        0.05
+      ],
+      "scale": 2.6,
+      "euler": [
+        0.2,
+        0.4,
+        -0.2
+      ]
+    }
   },
   "figure": {
     "widthIn": 6.5,

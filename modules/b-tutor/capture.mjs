@@ -70,6 +70,17 @@ export async function capturePanelB(browser, cfg) {
   if (failures.length) console.warn(`  some recorded actions could not be replayed:\n    ${failures.join('\n    ')}`);
   await poseScene(page, b); // re-hide anything a rebuild brought back
 
+  // The student's right hand: the app's hand model, posed for the picture with the index finger on a scene object.
+  if (b.hand) {
+    await page.evaluate((h) => {
+      const v = window.vrTutor.bridge, spec = { ...h };
+      const ref = v.refs[h.pointAt];
+      if (ref) { v.root.updateMatrixWorld(true); spec.touch = ref.getWorldPosition(new v.THREE.Vector3()).toArray(); }
+      v.poseHands({ right: spec });
+    }, b.hand);
+    await page.waitForTimeout(400);
+  }
+
   // 3. Show the recorded exchange in the tutor box, sized for print.
   const actions = turn.tools.filter((x) => x.ok && ACTIONS.has(x.name)).map(formatCall);
   await page.addStyleTag({ content: css(b, t) });

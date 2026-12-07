@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig, launch, panelPage, savePanel, reach } from '../../lib/common.mjs';
 import { applyTint, tint } from '../../lib/tint.mjs';
+import { buildHand } from '../../lib/hand.mjs';
 
 const STATION = 2;        // 0 quaternions, 1 Hopf, 2 gates, 3 entanglement
 const STATION_ANGLE = 180; // where the Gates station stands in the ring, in degrees
@@ -161,6 +162,32 @@ export async function capturePanelC(browser, cfg) {
     });
   }, { station: STATION, labelScale: c.labelScale || 0, consoleScale: c.consoleScale || 0, consoleShift: c.consoleShift || 0 });
   await page.waitForTimeout(800);
+
+  // A right hand pressing the last gate. This app has no hand model, so the linear algebra app's
+  // model (lib/hand.mjs) is drawn into the room by the build and posed with the index finger on the button.
+  if (c.hand) {
+    await page.evaluate(async ({ station, h, label, build }) => {
+      const THREE = await import('three');
+      const S = window.__qtl.stations[station].S;
+      let scene = S; while (scene.parent) scene = scene.parent;
+      let button = null, camera = null;
+      S.traverse((o) => { if (o.userData && o.userData.button && o.userData.button.label === label) button = o; });
+      scene.traverse((o) => { if (o.isCamera) camera = camera || o; });
+      if (!button) return;
+      const hand = new Function('THREE', `${build}; return buildHand(THREE);`)(THREE);
+      hand.pose(h);
+      hand.grp.scale.setScalar(h.scale);
+      // turn the hand relative to the viewer: with no turn the fingers point away from the camera, palm down
+      const view = window.__qtlCamera || camera;
+      const q = new THREE.Quaternion();
+      if (view) view.getWorldQuaternion(q); else q.setFromEuler(new THREE.Euler(0, Math.PI, 0));
+      hand.grp.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...h.euler, 'YXZ')));
+      const tip = new THREE.Vector3(...hand.indexTip).multiplyScalar(h.scale).applyQuaternion(hand.grp.quaternion);
+      hand.grp.position.copy(button.getWorldPosition(new THREE.Vector3())).sub(tip);
+      scene.add(hand.grp);
+    }, { station: STATION, h: c.hand, label: c.hand.press || c.gates[c.gates.length - 1], build: buildHand.toString() });
+    await page.waitForTimeout(800);
+  }
 
   console.log(`panel C: start ${c.start}, gates ${c.gates.join(' then ')}`);
   return savePanel(page, 'c', errors);
