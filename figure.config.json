@@ -40,7 +40,7 @@
       "axis-label-y",
       "axis-label-z"
     ],
-    "lineWidth": 1.1,
+    "lineWidth": 0.65,
     "pointScale": 2.2,
     "labelScale": 7,
     "pixelRatio": 2,
@@ -130,7 +130,7 @@
       "axis-label-y",
       "axis-label-z"
     ],
-    "lineWidth": 1.1,
+    "lineWidth": 0.65,
     "pointScale": 2.2,
     "labelScale": 7,
     "pixelRatio": 2,
