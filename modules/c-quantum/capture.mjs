@@ -120,13 +120,25 @@ export async function capturePanelC(browser, cfg) {
     g.textBaseline = 'top'; g.textAlign = 'left';
     let y = pad;
     const line = (text, font, size, color, gap) => { g.font = font.replace(/[\d.]+px/, size + 'px'); g.fillStyle = color; g.fillText(text, pad, y); y += size * gap; };
-    line(title.text, title.font, px(title.font) * o.titleScale, o.titleColor, 1.3);
-    let bigPx = px(big.font) * o.scale;
-    g.font = big.font.replace(/[\d.]+px/, bigPx + 'px');
-    bigPx *= Math.min(1, (W - 2 * pad) / g.measureText(big.text).width); // the headline formula must fit on one line
-    line(big.text, big.font, bigPx, o.ink, 1.45);
-    for (const p of paras) {
+    { let size = px(title.font) * o.titleScale;
+      g.font = title.font.replace(/[\d.]+px/, size + 'px'); size *= Math.min(1, (W - 2 * pad) / g.measureText(title.text).width);
+      line(title.text, title.font, size, o.titleColor, 1.3); }
+    if (o.headline !== false) {
+      let bigPx = px(big.font) * o.scale;
+      g.font = big.font.replace(/[\d.]+px/, bigPx + 'px');
+      bigPx *= Math.min(1, (W - 2 * pad) / g.measureText(big.text).width); // the headline formula must fit on one line
+      line(big.text, big.font, bigPx, o.ink, 1.45);
+    } else y += bodyPx * 0.25;
+    // Show only the lines asked for (by how they start); the app separates P(0) and P(1) with a wide space.
+    const shown = (o.keep ? paras.filter((p) => o.keep.some((k) => p.startsWith(k))) : paras).flatMap((p) => p.split('\u3000'));
+    for (const p of shown) {
       if (!p) { y += bodyPx * 0.5; continue; }
+      if (o.keep) { // short facts: one line each, shrunk only if it would not fit
+        g.font = `${o.weight || 400} ${bodyPx}px ${uiFont}`;
+        const size = bodyPx * Math.min(1, (W - 2 * pad) / g.measureText(p).width);
+        line(p, `${o.weight || 400} ${size}px ${uiFont}`, size, o.ink, bodyPx / size * 1.42);
+        continue;
+      }
       g.font = `400 ${bodyPx}px ${uiFont}`;
       let row = '';
       const rows = [];
@@ -136,7 +148,17 @@ export async function capturePanelC(browser, cfg) {
     }
     cv.__text = said; // keep the record of the app's own text
     mesh.material.map.needsUpdate = true;
+    if (o.panelScale) mesh.scale.setScalar(o.panelScale);
+    if (o.panelShift) { mesh.position.x += o.panelShift[0]; mesh.position.y += o.panelShift[1]; }
   }, { station: STATION, o: c.infoText });
+  // Sized for a headset, the state labels and gate buttons are too small in print: enlarge them in place.
+  await page.evaluate(({ station, labelScale, consoleScale, consoleShift }) => {
+    const S = window.__qtl.stations[station].S;
+    S.traverse((o) => {
+      if (o.isSprite && labelScale) o.scale.multiplyScalar(labelScale);
+      if (o.userData && o.userData.buttons && consoleScale) { o.scale.setScalar(consoleScale); o.position.y += consoleShift || 0; }
+    });
+  }, { station: STATION, labelScale: c.labelScale || 0, consoleScale: c.consoleScale || 0, consoleShift: c.consoleShift || 0 });
   await page.waitForTimeout(800);
 
   console.log(`panel C: start ${c.start}, gates ${c.gates.join(' then ')}`);

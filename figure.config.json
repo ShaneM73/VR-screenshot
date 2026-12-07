@@ -129,19 +129,34 @@
     "distance": 2.2,
     "zoom": 1.45,
     "lift": -0.12,
-    "side": -0.36,
+    "side": -0.43,
     "turnModel": [
       -0.75,
       0.28
     ],
     "backdropLighten": 0,
     "infoText": {
-      "scale": 1.4,
-      "titleScale": 1.25,
-      "ink": "#0f1420",
-      "titleColor": "#8a6200"
+      "scale": 2.5,
+      "titleScale": 1.55,
+      "ink": "#000000",
+      "titleColor": "#000000",
+      "weight": 600,
+      "headline": false,
+      "keep": [
+        "a =",
+        "b =",
+        "P(0)"
+      ],
+      "panelScale": 1.2,
+      "panelShift": [
+        0.17,
+        0.0
+      ]
     },
-    "textDarken": 0.6
+    "textDarken": 0.8,
+    "labelScale": 1.7,
+    "consoleScale": 1.45,
+    "consoleShift": -0.12
   },
   "figure": {
     "widthIn": 6.5,
