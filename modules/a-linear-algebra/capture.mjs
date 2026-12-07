@@ -20,6 +20,28 @@ export async function capturePanelA(browser, cfg) {
   await playTo(page, a.tEnd, a.steps);
   await poseScene(page, a);
 
+  // Hands: the app's own hand model, posed as in its grab mode (right hand closed on a data point).
+  if (a.hands) {
+    const picked = await page.evaluate((hands) => {
+      const b = window.vrTutor.bridge, spec = JSON.parse(JSON.stringify(hands));
+      for (const side of ['right', 'left']) {
+        const h = spec[side];
+        if (!h || !h.grabNear) continue;
+        // choose the data point that appears nearest to the asked place in the frame (fractions of width, height)
+        let best = -1, bestD = Infinity;
+        for (let i = 0; i < b.pointCount(); i++) {
+          const v = new b.THREE.Vector3(...b.pointWorld(i)).project(b.camera);
+          const d = Math.hypot((v.x + 1) / 2 - h.grabNear[0], (1 - v.y) / 2 - h.grabNear[1]);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        h.grabPoint = best;
+      }
+      return b.poseHands(spec);
+    }, a.hands);
+    console.log(`panel A: hands posed${picked && picked.right !== undefined ? `, right hand on data point ${picked.right}` : ''}`);
+    await page.waitForTimeout(500);
+  }
+
   const state = await page.evaluate(() => {
     const raw = window.vrTutor.bridge.raw();
     return { t: raw.t, matrix: raw.matrix.map((r) => r.map((v) => +v.toFixed(2))) };

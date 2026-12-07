@@ -18,6 +18,10 @@ rose and graphite.
 Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
 Panel C presses the `gates` listed there, in order, starting from `start`.
 
+Panel A can show hands (`a.hands`): the app's own hand model, posed for the picture as in its grab
+mode, with the right hand closed on a data point. They are posed by the build, not recorded from a
+headset; remove `a.hands` to leave them out.
+
 ## Set up (once)
 
 Needs Node.js 22 or newer and Chrome or Edge installed.

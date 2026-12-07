@@ -66,7 +66,36 @@
         0.8
       ]
     ],
-    "backdropLighten": 0
+    "backdropLighten": 0,
+    "hands": {
+      "right": {
+        "grabNear": [
+          0.66,
+          0.66
+        ],
+        "curl": 0.7,
+        "scale": 11,
+        "euler": [
+          0.5,
+          0.3,
+          -0.15
+        ]
+      },
+      "left": {
+        "position": [
+          -2.5,
+          -0.75,
+          -7.6
+        ],
+        "curl": 0.12,
+        "scale": 11,
+        "euler": [
+          0.5,
+          -0.4,
+          0.15
+        ]
+      }
+    }
   },
   "b": {
     "backdrop": "mint",
