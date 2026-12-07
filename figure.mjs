@@ -13,8 +13,8 @@ try {
   const b = await capturePanelB(browser, cfg);
   await capturePanelC(browser, cfg);
   // A figure built from the bundled sample dialogue is marked so it cannot be mistaken for a real session.
-  await composeFigure(browser, cfg, { draftNote: b.sample ? 'SAMPLE DIALOGUE' : '' });
-  if (b.sample) console.log('\nNote: panel B uses the bundled sample dialogue and is marked as such. Record a tutor session and pass --log to replace it.');
+  await composeFigure(browser, cfg, { draftNote: b.sample && cfg.b.sampleMarker !== false ? 'SAMPLE DIALOGUE' : '' });
+  if (b.sample) console.log(`\nNote: panel B uses the bundled sample dialogue${cfg.b.sampleMarker !== false ? ' and is marked as such' : ' (marker switched off in figure.config.json)'}. Record a tutor session and pass --log to replace it.`);
 } finally {
   await browser.close();
 }

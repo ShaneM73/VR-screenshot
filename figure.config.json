@@ -195,7 +195,8 @@
       "opacity": 0.36,
       "shadow": 0.5,
       "shadowSize": 8
-    }
+    },
+    "sampleMarker": false
   },
   "c": {
     "backdrop": "lilac",

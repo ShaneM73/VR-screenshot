@@ -68,5 +68,5 @@ if (process.argv[1] && /compose[\\/]compose\.mjs$/.test(process.argv[1])) {
   const { ROOT } = await import('../lib/common.mjs');
   const { default: path } = await import('node:path');
   const sample = readSession(path.resolve(ROOT, String(cfg.b.log))).sample;
-  try { await composeFigure(browser, cfg, { draftNote: process.env.FIG_DRAFT_NOTE || (sample ? 'SAMPLE DIALOGUE' : '') }); } finally { await browser.close(); }
+  try { await composeFigure(browser, cfg, { draftNote: process.env.FIG_DRAFT_NOTE || (sample && cfg.b.sampleMarker !== false ? 'SAMPLE DIALOGUE' : '') }); } finally { await browser.close(); }
 }

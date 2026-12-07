@@ -90,3 +90,7 @@ command line for a single panel, for example `npm run panel:a -- --t 3 --yawDeg 
 
 Other environment settings: `FIG_CHROME` (full path to a browser if none is found),
 `FIG_SOFTWARE_GL=1` (machines without a graphics card).
+
+A figure built from the bundled sample dialogue carries a small "SAMPLE DIALOGUE" marker on panel B.
+`b.sampleMarker: false` in `figure.config.json` switches the marker off; the exchange shown is then
+still the sample, so say so in the caption.
