@@ -18,6 +18,10 @@ rose and graphite.
 Panels A and B keep the WebXR visualizer's scene parts (space grid, axes, motion trails, cyan and
 orange points); `hide` and `colors` per panel choose what is shown and in which colour.
 
+For a sense of depth, each panel's backdrop has a horizon (`horizon`, the height of the bright band
+as a fraction of the panel), and panels A and B stand over a fading floor grid with a soft shadow
+(`floor`). The floor is drawn only for the figure; remove `floor` to leave it out.
+
 Panel A uses the 3x3 `matrix` given in `figure.config.json` (remove it to use the named `preset`).
 Panel C presses the `gates` listed there, in order, starting from `start`.
 

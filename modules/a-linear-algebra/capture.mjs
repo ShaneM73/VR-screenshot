@@ -13,7 +13,7 @@ export async function capturePanelA(browser, cfg) {
   const { page, errors } = await openTutor(browser, cfg, {
     tutor: 'off', figure: 'a', sky: 'clear', bg: tint(a.backdrop).light ? 'light' : 'dark', labelscale: a.labelScale, linewidth: a.lineWidth, dash: (a.dash || []).join(','), dashsize: (a.dashSize || [0.16, 0.11]).join(','), pointscale: a.pointScale, pixelratio: a.pixelRatio,
   });
-  await applyTint(page, a.backdrop, { lighten: a.backdropLighten, clear: true });
+  await applyTint(page, a.backdrop, { lighten: a.backdropLighten, horizon: a.horizon, clear: true });
   await page.evaluate((i) => window.vrTutor.bridge.loadPreset(i), presetIndex(a.preset));
   if (a.matrix) await page.evaluate((rows) => window.vrTutor.bridge.setMatrix(rows), a.matrix); // a custom matrix instead of the preset
   await poseScene(page, a);

@@ -56,7 +56,7 @@ export async function capturePanelC(browser, cfg) {
   await page.click(`#turn [data-a="${STATION_ANGLE}"]`);
   await page.waitForTimeout(2500);
   await page.addStyleTag({ content: '.hud, #VRButton { display: none !important; }' });
-  await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas', lighten: c.backdropLighten });
+  await applyTint(page, c.backdrop, { centre: '50% 35%', surface: '#xr', canvas: '#xr canvas', lighten: c.backdropLighten, horizon: c.horizon });
 
   // In the light look the room has a grey sky dome. Take it away and clear to white, so the
   // panel's own pale backdrop shows through as it does in the other two panels.

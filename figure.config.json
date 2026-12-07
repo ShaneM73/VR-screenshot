@@ -103,7 +103,17 @@
     "dashSize": [
       0.16,
       0.11
-    ]
+    ],
+    "horizon": 0.5,
+    "floor": {
+      "y": -2.5,
+      "cell": 1,
+      "fade": 15,
+      "color": "#4f6fb5",
+      "opacity": 0.36,
+      "shadow": 0.5,
+      "shadowSize": 8
+    }
   },
   "b": {
     "backdrop": "mint",
@@ -175,7 +185,17 @@
     "dashSize": [
       0.16,
       0.11
-    ]
+    ],
+    "horizon": 0.5,
+    "floor": {
+      "y": -0.75,
+      "cell": 1,
+      "fade": 15,
+      "color": "#3f9a8a",
+      "opacity": 0.36,
+      "shadow": 0.5,
+      "shadowSize": 8
+    }
   },
   "c": {
     "backdrop": "lilac",
@@ -228,7 +248,8 @@
         0.4,
         -0.2
       ]
-    }
+    },
+    "horizon": 0.5
   },
   "figure": {
     "widthIn": 6.5,
